@@ -1,0 +1,71 @@
+function ask(question, yes, no) {
+  if (confirm(question)) yes()
+  else no();
+}
+
+ask("Do you agree?", 
+    function() { alert("you agreed");}, function() { alert("you canceled the execution."); });
+
+let sum = function(a, b) { return a + b; };
+sum(1, 2); // 3
+
+// below will work 
+
+sayHi("John"); // Hello, John
+
+function sayHi(name) {
+  alert( `Hello, ${name}` );
+}
+
+// below will give error 
+
+sayHi("John"); // Hello, John
+
+let sayHi = function(name) {
+  alert( `Hello, ${name}` );
+}
+
+/*
+Functions are values. They can be assigned, copied or declared in any place of the code.
+If the function is declared as a separate statement in the main code flow, that’s called a “Function Declaration”.
+If the function is created as a part of an expression, it’s called a “Function Expression”.
+Function Declarations are processed before the code block is executed. They are visible everywhere in the block.
+Function Expressions are created when the execution flow reaches them.
+In most cases when we need to declare a function, a Function Declaration is preferable, because it is visible prior to the declaration itself. That gives us more flexibility in code organization, and is usually more readable.
+
+So we should use a Function Expression only when a Function Declaration is not fit for the task. We’ve seen a couple of examples of that in this chapter, and will see more in the future.
+
+
+*/
+
+// Arrow function 
+
+let age_check = (age) => {
+    if (age < 18) {
+        alert("Sorry, you are too young.");
+    } else {
+        alert("Welcome!");
+    }
+}
+
+age_check(20); // Welcome!
+
+
+function ask(question, yes, no) {
+  if (confirm(question)) yes();
+  else no();
+}
+
+ask(
+  "Do you agree?",
+  function() { alert("You agreed."); },
+  function() { alert("You canceled the execution."); }
+);
+
+
+let ans = (question, yes, no) => {
+    if (confirm(question)) yes();
+    else no();
+};
+
+ans('Admin?', () => alert('Welcome!'), () => alert('Access denied!'));
